@@ -3214,46 +3214,52 @@ text-align: center;
 /* Mükemmel 3D Klavye */
 #wordKeyboard {
     flex-shrink: 0;
+    width: 100%;
+    box-sizing: border-box;
     background: linear-gradient(145deg, #f5f5f5, #e0e0e0);
-    padding: 12px 8px;
+    padding: 8px 2px;
     border-radius: 20px;
     box-shadow: 
         0 8px 20px rgba(0,0,0,0.15),
         0 2px 8px rgba(0,0,0,0.1),
         inset 0 1px 0 rgba(255,255,255,0.8);
-    max-width: 100%;
     overflow-x: hidden;
 }
 
 .kb-row {
     display: flex;
     justify-content: center;
-    gap: 4px;
+    width: 100%;
+    gap: 3px;
     margin-bottom: 6px;
 }
 
 /* ULTRA GÖRÜNÜR KOYU KLAVYE */
 .key-btn {
-    padding: 16px 6px;
-    font-size: clamp(1rem, 4vw, 1.2rem);
+    padding: 12px 0;
+    font-size: clamp(0.9rem, 3.5vw, 1.1rem);
     font-weight: 900;
-    border: 3px solid #1a1a2e;
-    border-radius: 10px;
+    border: 2px solid #1a1a2e;
+    border-radius: 8px;
     background: linear-gradient(180deg, #4a4a6a 0%, #2d2d44 50%, #1a1a2e 100%);
     color: #ffffff;
-    min-width: 34px;
-    min-height: 52px;
+    min-width: 0; /* İçeriğin taşmasını engeller */
+    min-height: 48px;
     cursor: pointer;
     box-shadow: 
-        0 5px 0 #0d0d15,
-        0 8px 15px rgba(0,0,0,0.5),
+        0 4px 0 #0d0d15,
+        0 6px 10px rgba(0,0,0,0.4),
         inset 0 1px 0 rgba(255,255,255,0.15);
     flex: 1;
     transition: all 0.06s ease;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
     position: relative;
     overflow: hidden;
-    letter-spacing: 2px;
+    letter-spacing: 0; /* Yer kaplamasın */
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .key-btn::before {
@@ -3340,12 +3346,25 @@ text-align: center;
 }
 
 /* Mobil için klavye optimizasyonu */
-@media (max-width: 380px) {
+@media (max-width: 400px) {
+    #wordKeyboard {
+        padding: 5px 2px;
+        border-radius: 10px;
+    }
+    .kb-row {
+        gap: 2px;
+        margin-bottom: 4px;
+    }
     .key-btn {
-        padding: 12px 3px;
+        padding: 10px 0;
         font-size: 0.8rem;
-        min-width: 26px;
+        border-width: 1px;
+        border-radius: 6px;
         min-height: 42px;
+        box-shadow: 0 3px 0 #0d0d15;
+    }
+    .key-btn.special {
+        font-size: 0.75rem !important;
     }
 }
 
